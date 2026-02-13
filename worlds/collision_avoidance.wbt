@@ -1,0 +1,153 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+
+WorldInfo {
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation -0.41796586341253716 0.21144905975710115 0.8835122139221676 2.300931504581603
+  position 3.477439858175068 -2.3852526143081647 4.866647403310537
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 2 2
+}
+E-puck {
+  hidden position_0_0 3530.6863022586454
+  hidden position_0_1 3396.5777020309274
+  hidden linearVelocity_0 -0.017105032288338585 -0.06028891496172062 8.868248343970522e-08
+  hidden angularVelocity_0 -0.008436513951711888 0.00239358406291592 -1.955484373438154e-09
+  hidden translation_1 0 0.026000000000000013 0.02
+  hidden rotation_1 0 -1 0 0.4638403762822446
+  hidden linearVelocity_1 -0.017093066408644386 -0.06024673262580055 1.4533751877500373e-10
+  hidden angularVelocity_1 3.0123366860536844 -0.8546532489372803 4.3184604461799404e-08
+  hidden translation_2 0 -0.026 0.02
+  hidden rotation_2 0 0.9999999999999999 0 3.6576361539507145
+  hidden linearVelocity_2 -0.017093062756103304 -0.060246733669271996 -6.36794535409687e-11
+  hidden angularVelocity_2 3.0123366921891312 -0.8546532273131592 -4.690461464793382e-08
+  translation 0.8129576311467833 -0.5326765904381411 -3.194198204379238e-05
+  rotation -0.0009941100084886552 -0.0007512999507523215 -0.9999992236465362 1.847249859768885
+  controller "epuck_avoid_collision"
+}
+DEF BALL Solid {
+  translation 0.3337151083213944 -0.41020674678389835 0.04958907968091044
+  rotation 0.5742913959016664 0.44248236572842436 0.6887661058826084 2.259522147223908
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.8 0.8
+        baseColorMap ImageTexture {
+          url [
+            "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/red_brick_wall.jpg"
+          ]
+        }
+        roughness 0.5
+        metalness 0
+      }
+      geometry DEF BALL_GEOMETRY Sphere {
+        radius 0.05
+        subdivision 2
+      }
+    }
+  ]
+  name "ball"
+  boundingObject USE BALL_GEOMETRY
+  physics Physics {
+  }
+  linearVelocity 0.0016006205933415804 2.0277389559425973e-05 1.903402861002351e-16
+  angularVelocity -0.00040554779118851946 0.032012411866831604 0.00040650331568994576
+}
+WoodenBox {
+  translation -0.01 -0.93 0.05
+  size 2 0.1 0.1
+}
+WoodenBox {
+  translation -0.94 0.02 0.05
+  rotation 0 0 1 -1.5707953071795862
+  name "wooden box(1)"
+  size 2 0.1 0.1
+}
+WoodenBox {
+  translation 0.95 0.01 0.05
+  rotation 0 0 1 1.5708
+  name "wooden box(2)"
+  size 2 0.1 0.1
+}
+WoodenBox {
+  translation 0.17 -0.130003 0.05
+  rotation 0 0 1 1.5708
+  name "wooden box(3)"
+  size 1 0.1 0.1
+}
+WoodenBox {
+  translation -0.2 -0.110004 0.05
+  rotation 0 0 1 1.5708
+  name "wooden box(4)"
+  size 1 0.1 0.1
+}
+WoodenBox {
+  translation 0.0799994 0.749996 0.05
+  rotation 0 0 1 -3.1415853071795863
+  name "wooden box(5)"
+  size 1 0.1 0.1
+}
+DEF WALL_1 Solid {
+  translation 0.5 0 0.05
+  children [
+    DEF WALL_SHAPE Shape {
+      appearance PBRAppearance {
+        baseColor 0.12549 0.368627 0.729412
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.02 0.98 0.1
+      }
+    }
+  ]
+  name "wall 1"
+  boundingObject USE WALL_SHAPE
+}
+DEF WALL_2 Solid {
+  translation -0.5 0 0.05
+  children [
+    USE WALL_SHAPE
+  ]
+  name "wall 2"
+  boundingObject USE WALL_SHAPE
+}
+DEF WALL_3 Solid {
+  translation 0 -0.5 0.05
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "wall 3"
+  boundingObject USE WALL_SHAPE
+}
+DEF WALL_4 Solid {
+  translation 0.509998 1 0.05
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "wall 4"
+  boundingObject USE WALL_SHAPE
+}
+DEF WALL_4 Solid {
+  translation -0.460002 1 0.05
+  rotation 0 0 1 1.5708
+  children [
+    USE WALL_SHAPE
+  ]
+  name "wall 4(1)"
+  boundingObject USE WALL_SHAPE
+}
